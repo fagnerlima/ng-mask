@@ -7,6 +7,12 @@ updates:
     # Wait a week before proposing a new release, to let malicious versions be caught first.
     cooldown:
       default-days: 7
+    # Angular pins TypeScript to a minor range (for example >=6.0 <6.1), so newer
+    # minors or majors break installs until Angular supports them. Bump TypeScript
+    # by hand together with the Angular release that accepts it.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
     groups:
       angular:
         patterns:
